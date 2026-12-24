@@ -1,0 +1,65 @@
+.home__top { display: grid; grid-template-columns: 1.5fr 1fr; align-items: end; gap: 20px 6vw; padding: clamp(26px, 4vw, 56px) var(--gutter) clamp(22px, 2.6vw, 36px); }
+.home__top p { font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
+
+/* Three wide plots above four tall ones. 4 x 3 and 3 x 4 give the same area. */
+.map { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: 3fr 4fr; gap: 10px; height: clamp(460px, calc(100vh - 300px), 780px); padding: 10px 0; background: #d9c08a; }
+.plot { position: relative; grid-column: span 3; transition: transform .25s; }
+.plot:nth-child(-n + 3) { grid-column: span 4; }
+.map .plot--1 { clip-path: polygon(0 0, 100% 2%, 98.500% 100%, 0 98%); }
+.map .plot--2 { clip-path: polygon(0 2%, 99% 0, 100% 97%, .5% 100%); }
+.map .plot--3 { clip-path: polygon(1% 0, 100% 1%, 100% 100%, 0 98%); }
+.map .plot--4 { clip-path: polygon(0 0, 98% 1%, 100% 100%, 0 100%); }
+.map .plot--5 { clip-path: polygon(0 1%, 40% 0, 100% 2%, 98% 60%, 99% 100%, 3% 99%, 0 50%); }
+.map .plot--6 { clip-path: polygon(1% 0, 99% 1%, 97% 100%, 0 100%); }
+.map .plot--7 { clip-path: polygon(1% 1%, 100% 0, 100% 100%, 0 99%); }
+.plot > a { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: clamp(10px, 1.4vw, 22px); text-decoration: none; }
+.plot > a > span { color: var(--on); background: var(--tone); }
+.plot__bn { padding: .22em .45em 0; border-radius: 10px 10px 0 0; font-weight: 800; font-size: clamp(1.5rem, 2.9vw, 2.9rem); line-height: 1.15; }
+.plot__name { padding: .1em .75em; border-radius: 0 10px 0 0; font: 700 clamp(1rem, 1.35vw, 1.3rem)/1.4 var(--round); }
+.plot__count { min-width: 7em; padding: 0 .8em .4em; border-radius: 0 0 10px 10px; font-size: .95rem; }
+.plot > a:focus-visible { outline: 5px solid var(--red); outline-offset: -10px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plot { transition: background-position 1.2s cubic-bezier(.2, .7, .3, 1); }
+  .plot:hover { background-position: 22px 0; }
+  .plot:hover .plot__name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+}
+
+.now { display: grid; grid-template-columns: minmax(220px, 1fr) 4fr; gap: 28px 4vw; padding: clamp(44px, 6vw, 90px) var(--gutter); }
+.now__head p { margin: 12px 0 6px; }
+.now__list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px clamp(12px, 1.8vw, 28px); }
+.now__list a { display: block; text-align: center; text-decoration: none; }
+.now__list img, .now__wait i { display: block; width: 100%; aspect-ratio: 1; margin-bottom: 12px; border-radius: 50%; background: var(--leaf); }
+.now__list img { transition: transform .5s cubic-bezier(.2, .8, .3, 1); }
+.now__list a:hover img { transform: rotate(-8deg) scale(1.03); }
+.now__list strong { display: block; font: 700 1.2rem/1.2 var(--round); }
+.now__list a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.now__list span { color: var(--soft); }
+
+.strip { position: relative; }
+.strip img { width: 100%; height: clamp(420px, 46vw, 680px); object-fit: cover; object-position: 50% 62%; }
+.strip div { position: absolute; left: var(--gutter); bottom: 0; max-width: min(500px, calc(100% - 2 * var(--gutter))); padding: clamp(20px, 2.6vw, 36px); border-radius: 16px 16px 0 0; background: #fff; }
+.strip p { margin: 12px 0 20px; }
+
+.teaser { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 30px 7vw; padding: clamp(48px, 7vw, 110px) var(--gutter); }
+.teaser p { max-width: 30rem; margin: 14px 0 22px; font-size: 1.1rem; }
+.teaser ul { min-height: 420px; padding: 20px 26px; border: 14px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--gamcha) border-box; }
+.teaser li { display: grid; grid-template-columns: 1fr auto 5em; gap: 16px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.teaser li span + span { color: var(--soft); }
+.teaser li b { text-align: right; }
+.teaser .teaser__sum { grid-template-columns: 1fr auto; border: 0; font: 800 1.5rem/1.4 var(--round); }
+.teaser__sum b { font-weight: 800; }
+
+@media (max-width: 860px) {
+  .home__top { grid-template-columns: 1fr; }
+  .map { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: minmax(150px, 22vh); height: auto; gap: 7px; }
+  .plot, .plot:nth-child(-n + 3) { grid-column: auto; }
+  .plot:first-child { grid-column: 1 / -1; }
+  .plot__bn { font-size: 1.45rem; }
+  .plot__name { font-size: 1rem; line-height: 1.2; padding-block: .25em; }
+  .now, .teaser { grid-template-columns: 1fr; }
+  .now__list { grid-template-columns: 1fr 1fr; }
+  .now__list li:nth-child(5) { display: none; }
+  .strip img { height: 66vw; object-position: 45% 50%; }
+  .strip div { position: static; max-width: none; padding: 26px var(--gutter) 0; }
+  .teaser ul { padding: 8px 12px; }
+}
