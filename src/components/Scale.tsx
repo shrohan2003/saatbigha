@@ -1,4 +1,5 @@
 import { weightsFor } from '../lib/amount'
+import { asset } from '../lib/asset'
 
 const SIZES: Record<number, [width: number, height: number]> = { 5000: [46, 40], 2000: [38, 32], 1000: [31, 26], 500: [25, 21], 200: [19, 17], 100: [15, 14], 50: [12, 11] }
 const sizeOf = (grams: number) => SIZES[grams]!
@@ -25,7 +26,7 @@ export function Scale({ grams, photo }: { grams: number; photo: string }) {
             {x === 84 ? (
               <g>
                 <clipPath id="heap"><path d={`M${84 - size} 177Q${84 - size * 0.8} ${177 - size * 0.9} 84 ${177 - size}T${84 + size} 177z`} /></clipPath>
-                <image href={`/photos/${photo}-420.avif`} x="4" y="92" width="160" height="90" preserveAspectRatio="xMidYMid slice" clipPath="url(#heap)" />
+                <image href={asset(`/photos/${photo}-420.avif`)} x="4" y="92" width="160" height="90" preserveAspectRatio="xMidYMid slice" clipPath="url(#heap)" />
               </g>
             ) : (
               rows.map((row, r) => {

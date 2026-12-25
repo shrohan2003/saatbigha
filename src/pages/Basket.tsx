@@ -7,6 +7,7 @@ import { BASKET_KINDS, candidates, fillBasket, PEOPLE, readPlan, writePlan } fro
 import { taka } from '../lib/money'
 import { monthAt, useToday } from '../lib/season'
 import { useUrlState } from '../lib/useUrlState'
+import { asset } from '../lib/asset'
 
 export function Basket() {
   const [plan, update] = useUrlState(readPlan, writePlan)
@@ -51,7 +52,7 @@ export function Basket() {
             const product = findProduct(line.slug)!
             return (
               <li key={line.slug}>
-                <img src={`/photos/${product.photos[0]}-420.avif`} alt="" width={72} height={72} />
+                <img src={asset(`/photos/${product.photos[0]}-420.avif`)} alt="" width={72} height={72} />
                 <span className="basket__name"><Link to={`/products/${line.slug}`}>{product.name}</Link>{formatAmount(product.unit, line.amount)}</span>
                 {canSwap(product.kind) && (
                   <button type="button" className="link" aria-label={`Swap ${product.name}`} onClick={() => update({ without: [...plan.without, line.slug] })}>Swap</button>

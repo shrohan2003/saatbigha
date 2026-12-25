@@ -2,7 +2,7 @@
 
 A demo farm shop. *Saat bigha* means seven bighas, a traditional measure of land in Bangladesh, and the whole site is organised as seven plots of land: a paddy field, a winter field, a kitchen garden, an orchard, a pond, a yard, and a mushroom house with beehives.
 
-**Live:** https://saatbigha.netlify.app
+**Live:** https://shrohan2003.github.io/saatbigha/ (also at https://saatbigha.netlify.app)
 
 ![Home page](docs/home.jpg)
 

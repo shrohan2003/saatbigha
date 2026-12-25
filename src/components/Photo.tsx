@@ -1,3 +1,5 @@
+import { asset } from '../lib/asset'
+
 interface Props {
   name: string
   alt: string
@@ -13,8 +15,8 @@ const loading = (priority?: boolean) => ({ loading: priority ? 'eager' : 'lazy',
 export const Photo = ({ name, alt, sizes, className, priority }: Props) => (
   <img
     className={className}
-    src={`/photos/${name}-840.avif`}
-    srcSet={[420, 840, 1100].map((w) => `/photos/${name}-${w}.avif ${w}w`).join(', ')}
+    src={asset(`/photos/${name}-840.avif`)}
+    srcSet={[420, 840, 1100].map((w) => `${asset(`/photos/${name}-${w}.avif`)} ${w}w`).join(', ')}
     sizes={sizes}
     width={840}
     height={840}
@@ -27,8 +29,8 @@ export const Photo = ({ name, alt, sizes, className, priority }: Props) => (
 export const Look = ({ name, alt, sizes, className, priority }: Props) => (
   <img
     className={className}
-    src={`/look/${name}-1100.avif`}
-    srcSet={[640, 1100, 1800].map((w) => `/look/${name}-${w}.avif ${w}w`).join(', ')}
+    src={asset(`/look/${name}-1100.avif`)}
+    srcSet={[640, 1100, 1800].map((w) => `${asset(`/look/${name}-${w}.avif`)} ${w}w`).join(', ')}
     sizes={sizes}
     width={1100}
     height={733}

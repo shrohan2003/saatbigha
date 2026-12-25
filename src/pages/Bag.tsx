@@ -7,6 +7,7 @@ import { bag, cannotTravel, DELIVERY, lineCost, often, prepOf, setAmount, totals
 import { inSeason } from '../lib/basket'
 import { taka } from '../lib/money'
 import { seasonNote, useToday } from '../lib/season'
+import { asset } from '../lib/asset'
 
 export function Bag() {
   const lines = bag.use()
@@ -39,7 +40,7 @@ export function Bag() {
           const change = (amount: number) => bag.set(setAmount(lines, line, amount))
           return (
             <li key={line.slug + line.prep}>
-              <img src={`/photos/${product.photos[0]}-420.avif`} alt="" width={96} height={96} />
+              <img src={asset(`/photos/${product.photos[0]}-420.avif`)} alt="" width={96} height={96} />
               <div className="bag__name">
                 <h2><Link to={`/products/${line.slug}${prep ? `?as=${prep.id}` : ''}`}>{product.name}</Link></h2>
                 {prep && <p>{prep.label}</p>}

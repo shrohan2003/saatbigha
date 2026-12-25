@@ -4,6 +4,7 @@ import { products } from '../data/products'
 import { applyFilters, readFilters } from '../lib/filters'
 import { taka } from '../lib/money'
 import { seasonNote, useToday } from '../lib/season'
+import { asset } from '../lib/asset'
 
 /** Shows matches while typing. Enter opens the full list. */
 export function Search({ onDone }: { onDone: () => void }) {
@@ -30,7 +31,7 @@ export function Search({ onDone }: { onDone: () => void }) {
         {found.slice(0, 5).map((p) => (
           <li key={p.slug}>
             <Link to={`/products/${p.slug}`} onClick={onDone}>
-              <img src={`/photos/${p.photos[0]}-420.avif`} alt="" width={56} height={56} />
+              <img src={asset(`/photos/${p.photos[0]}-420.avif`)} alt="" width={56} height={56} />
               <span><strong>{p.name}</strong>{seasonNote(p, month)}</span>
               <b>{taka(p.price)}</b>
             </Link>
