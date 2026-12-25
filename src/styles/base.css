@@ -8,20 +8,74 @@
 @font-face { font-family: 'Hind Fallback'; src: local('Arial'); size-adjust: 94%; ascent-override: 111%; descent-override: 61%; line-gap-override: 0%; }
 
 :root {
-  --ink: #12301f;
-  --soft: #4c6355;
-  --line: #cfdcd2;
+  --soil: #12301f;
   --red: #d0202e;
   --red-dark: #a81522;
   --sun: #ffd21f;
-  --leaf: #e9f5dd;
   --gutter: clamp(16px, 3vw, 48px);
   --round: 'Baloo', 'Baloo Bangla', 'Baloo Fallback', sans-serif;
 }
 
+/* Night is the default: the same seven plots under the moon. */
+[data-mode='night'] {
+  color-scheme: dark;
+  --ink: #eef6e6;
+  --soft: #a9bfae;
+  --line: #28412f;
+  --edge: #6d8a74;
+  --paper: #0d1e15;
+  --leaf: #1b3524;
+  --leaf-hover: #274a33;
+  --fill: #eef6e6;
+  --on-fill: #12301f;
+  --field: #12281c;
+  --mark: #ff6b74;
+  --warn: #ff9aa1;
+  --wrong: #3d1a1d;
+  --cell: #15291d;
+  --cell-picked: #24402f;
+  --path: #4d4329;
+  --ask: #2d2606;
+  --ask-hover: #453b0d;
+  --ask-fill: #ffd21f;
+  --footer: #08140d;
+  --iron: #8fa3ae;
+  --shade: rgb(8 24 40 / .56);
+  --plot-ink: #f6ffec;
+  --photo: brightness(.86);
+  --photo-wide: brightness(.66) saturate(.9);
+}
+[data-mode='day'] {
+  color-scheme: light;
+  --ink: #12301f;
+  --soft: #4c6355;
+  --line: #cfdcd2;
+  --edge: #12301f;
+  --paper: #ffffff;
+  --leaf: #e9f5dd;
+  --leaf-hover: #d3ebb9;
+  --fill: #12301f;
+  --on-fill: #ffffff;
+  --field: #ffffff;
+  --mark: #d0202e;
+  --warn: #a81522;
+  --wrong: #fff2f2;
+  --cell: #f0f4f1;
+  --cell-picked: #dde6df;
+  --path: #d9c08a;
+  --ask: #ffd21f;
+  --ask-hover: #ffe373;
+  --ask-fill: #12301f;
+  --footer: #12301f;
+  --iron: #2d3b45;
+  --shade: rgb(0 0 0 / 0);
+  --photo: none;
+  --photo-wide: none;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.55 'Hind', 'Baloo Bangla', 'Hind Fallback', sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 'Hind', 'Baloo Bangla', 'Hind Fallback', sans-serif; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }
@@ -38,25 +92,25 @@ h1, h2, h3 { font-family: var(--round); font-weight: 800; line-height: 1; letter
 h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: .95; }
 h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); }
 
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--paper); }
 main:focus { outline: none; box-shadow: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.skip { position: absolute; left: 12px; top: -80px; z-index: 50; padding: 10px 16px; background: #fff; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 50; padding: 10px 16px; background: var(--fill); color: var(--on-fill); }
 .skip:focus { top: 12px; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 6px 24px; border-radius: 10px; background: var(--red); color: #fff; font: 700 1.15rem/1.1 var(--round); text-decoration: none; text-align: center; box-shadow: 0 4px 0 var(--red-dark); transition: transform .1s, box-shadow .1s; }
 .button:hover { background: #dc2a38; }
 .button:active { transform: translateY(4px); box-shadow: 0 0 0 var(--red-dark); }
-.button--sun { background: var(--sun); color: var(--ink); box-shadow: 0 4px 0 #c99b00; }
+.button--sun { background: var(--sun); color: var(--soil); box-shadow: 0 4px 0 #c99b00; }
 .button--sun:hover { background: #ffdb4a; }
-.link { display: inline-block; min-height: 44px; padding: 9px 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.link { display: inline-block; min-height: 44px; padding: 9px 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .link:hover { text-decoration-thickness: 4px; }
 
 .field { margin-top: 14px; }
 .field label { display: block; margin-bottom: 4px; font-weight: 600; }
-.field input, .field textarea { width: 100%; min-height: 50px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
-.field [aria-invalid='true'] { border-color: var(--red); background: #fff2f2; }
-.field em, .is-error { display: block; margin-top: 4px; color: var(--red-dark); font-style: normal; font-weight: 600; }
+.field input, .field textarea { width: 100%; min-height: 50px; padding: 10px 14px; border: 2px solid var(--edge); border-radius: 10px; background: var(--field); }
+.field [aria-invalid='true'] { border-color: var(--mark); background: var(--wrong); }
+.field em, .is-error { display: block; margin-top: 4px; color: var(--warn); font-style: normal; font-weight: 600; }
 .check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 input[type='checkbox'], input[type='radio'] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--red); }
 
@@ -69,8 +123,8 @@ input[type='checkbox'], input[type='radio'] { flex: none; width: 22px; height: 2
 .loading i { height: 96px; border-radius: 10px; background: var(--leaf); animation: pulse 1s infinite alternate; }
 @keyframes pulse { to { opacity: .45; } }
 
-.dialog { width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 16px; color: inherit; background: #fff; }
-.dialog::backdrop { background: rgb(18 48 31 / .66); }
+.dialog { width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 16px; color: var(--ink); background: var(--paper); }
+.dialog::backdrop { background: rgb(4 14 9 / .74); }
 .dialog[open] { animation: rise .22s cubic-bezier(.2, .9, .3, 1); }
 .dialog__body { padding: clamp(18px, 4vw, 32px); }
 .dialog__close { float: right; min-height: 44px; margin: -8px 0 0 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }

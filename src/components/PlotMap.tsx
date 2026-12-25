@@ -20,6 +20,7 @@ export function PlotMap() {
           </li>
         )
       })}
+      <li className="map__night" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <i key={i} />)}</li>
     </ol>
   )
 }

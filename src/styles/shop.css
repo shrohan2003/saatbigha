@@ -2,17 +2,17 @@
 .shop__head .link { margin-left: 18px; }
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; padding: 0 var(--gutter) 24px; }
 .filters__plots { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
-.filters__plots button { min-height: 44px; padding: 4px 16px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-weight: 600; }
+.filters__plots button { min-height: 44px; padding: 4px 16px; border: 2px solid var(--edge); border-radius: 10px; background: var(--field); font-weight: 600; }
 .filters__plots button[class] { border-left: 16px solid var(--tone); }
 .filters__plots button:hover { background: var(--leaf); }
-.filters__plots button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.filters__plots button[aria-pressed='true'] { background: var(--fill); color: var(--on-fill); }
 .filters__sort { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-.filters select { min-height: 44px; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
+.filters select { min-height: 44px; padding: 4px 10px; border: 2px solid var(--edge); border-radius: 10px; background: var(--field); }
 .shop > .nothing { padding: 30px var(--gutter) 90px; }
 
-.group { display: grid; grid-template-columns: minmax(220px, 25vw) 1fr; border-top: 2px solid var(--ink); }
+.group { display: grid; grid-template-columns: minmax(220px, 25vw) 1fr; border-top: 2px solid var(--edge); }
 .group__head { padding: 22px; }
-.group__head h2, .group__head p { position: sticky; background: var(--tone); color: var(--on); }
+.group__head h2, .group__head p { position: sticky; background: linear-gradient(var(--shade), var(--shade)), var(--tone); color: var(--plot-ink, var(--on)); }
 .group__head h2 { top: 96px; z-index: 1; padding: 14px 16px 6px; border-radius: 12px 12px 0 0; font-size: clamp(1.4rem, 2vw, 1.9rem); }
 .group__head h2 span { display: block; margin-bottom: 4px; font-size: 1.35em; line-height: 1.2; }
 .group__head p { top: 210px; padding: 4px 16px 16px; border-radius: 0 0 12px 12px; }
@@ -22,7 +22,7 @@
 .rows--flat .row { padding-left: var(--gutter); }
 .page .rows--flat .row { padding-inline: 0; }
 .row__photo { grid-area: photo; }
-.row__photo img { border-radius: 50%; transition: transform .5s cubic-bezier(.2, .8, .3, 1); }
+.row__photo img { border-radius: 50%; filter: var(--photo); transition: transform .5s cubic-bezier(.2, .8, .3, 1); }
 .row:hover .row__photo img { transform: rotate(-8deg); }
 .row__text { grid-area: text; }
 .row h3 { font-size: 1.5rem; }
@@ -31,25 +31,25 @@
 .row h3 span { display: inline-block; font-weight: 500; font-size: .85em; color: var(--soft); }
 .row__text p { max-width: 34rem; margin-top: 4px; }
 .row__season { font-weight: 600; }
-.row--away .row__season { color: var(--red-dark); }
+.row--away .row__season { color: var(--warn); }
 .row--away .row__photo img { filter: grayscale(1); opacity: .6; }
 .row__price { grid-area: price; justify-self: end; }
 .row__price b { font: 800 1.6rem/1 var(--round); }
 .row__buy { grid-area: buy; display: flex; align-items: center; justify-content: flex-end; gap: 14px; min-width: 330px; }
 .row__buy .button { min-width: 116px; min-height: 44px; padding: 4px 14px; }
 
-.stepper { display: inline-grid; grid-template-columns: 44px minmax(84px, auto) 44px; align-items: center; border: 2px solid var(--ink); border-radius: 10px; }
+.stepper { display: inline-grid; grid-template-columns: 44px minmax(84px, auto) 44px; align-items: center; border: 2px solid var(--edge); border-radius: 10px; }
 .stepper button { min-height: 42px; font-size: 1.5rem; line-height: 1; }
 .stepper button:hover:not(:disabled) { background: var(--leaf); }
 .stepper button:first-child { border-radius: 8px 0 0 8px; }
 .stepper button:last-child { border-radius: 0 8px 8px 0; }
-.stepper button:disabled { color: #9fb0a5; }
+.stepper button:disabled { color: var(--soft); opacity: .6; }
 .stepper output { text-align: center; font-weight: 600; white-space: nowrap; }
 
 .save { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; font-weight: 600; }
 .save svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: transform .2s; }
 .save:hover svg { transform: scale(1.15); }
-.save[aria-pressed='true'] svg { fill: var(--red); stroke: var(--red); }
+.save[aria-pressed='true'] svg { fill: var(--mark); stroke: var(--mark); }
 
 @media (max-width: 1100px) {
   .group { grid-template-columns: 1fr; }

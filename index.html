@@ -1,9 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#12301f" />
+    <meta name="theme-color" content="#0d1e15" />
+    <meta name="darkreader-lock" />
+    <script>
+      // Night is the default. A saved day choice is applied before the first paint.
+      try {
+        if (localStorage.getItem('saatbigha-mode') === 'day') {
+          document.documentElement.dataset.mode = 'day'
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff'
+        }
+      } catch {}
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/baloo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/hind-400.woff2" as="font" type="font/woff2" crossorigin />

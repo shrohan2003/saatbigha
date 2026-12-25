@@ -35,7 +35,7 @@ export function ProductRow({ product }: { product: Product }) {
             <button
               type="button"
               className="button"
-              aria-label={`Add ${product.name}, ${taka(costOf(product, undefined, amount))}`}
+              aria-label={`Add ${taka(costOf(product, undefined, amount))}, ${product.name}`}
               onClick={() => {
                 bag.set(addLine(bag.get(), { slug: product.slug, amount }))
                 setAdded(true)

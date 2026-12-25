@@ -20,6 +20,7 @@ Saat Bigha is a concept project and an invented farm, not a real shop. Checkout 
 - **Weekly basket.** Choose how many people eat at home and what they do not eat. The basket fills itself with what is in season, and anything can be swapped.
 - **Delivery rules.** Fish, meat, milk and mushrooms need a cold box, so checkout will not send them outside Dhaka.
 - 34 products, search in English and Bangla, filters, sorting and a saved list.
+- **Night on the farm.** Night mode is the default: the plots lie under the moon, with a few fireflies. Day mode is one click away in the header, and the choice is saved.
 
 ## Main decisions
 

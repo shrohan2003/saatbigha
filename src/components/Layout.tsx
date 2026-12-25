@@ -7,6 +7,7 @@ import { monthAt, useToday } from '../lib/season'
 import { pageMeta } from '../meta'
 import { Dialog } from './Dialog'
 import { Logo } from './Logo'
+import { ModeButton } from './ModeButton'
 import { Search } from './Search'
 
 const links = [['/shop', 'Shop'], ['/calendar', 'Season calendar'], ['/basket', 'Weekly basket'], ['/about', 'The farm']] as const
@@ -48,7 +49,11 @@ export function Layout() {
           <NavLink to="/contact" className="only-small">Delivery and contact</NavLink>
         </nav>
         <p className="header__today">{today ? `${today.day} ${monthAt(today.month).name}` : ''}</p>
-        <button type="button" className="header__tool" onClick={() => setSearching(true)}>Search</button>
+        <ModeButton />
+        <button type="button" className="header__tool header__search" aria-label="Search" onClick={() => setSearching(true)}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500 21 21" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" /></svg>
+          <span>Search</span>
+        </button>
         <button type="button" className="header__tool only-small" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'}</button>
         <Link className="header__bag" to="/bag" aria-label={lines.length ? `Bag, ${lines.length} ${lines.length === 1 ? 'thing' : 'things'}, ${taka(subtotal)}` : 'Bag, empty'}>
           <span>Bag</span>{lines.length > 0 && <b key={subtotal}>{taka(subtotal)}</b>}

@@ -14,14 +14,14 @@ export function Scale({ grams, photo }: { grams: number; photo: string }) {
 
   return (
     <svg className="scale" viewBox="0 0 420 214" role="img" aria-label={`Balance scale with ${weights.length} ${weights.length === 1 ? 'weight' : 'weights'}`}>
-      <path d="M210 14v26" stroke="#12301f" strokeWidth="5" strokeLinecap="round" />
-      <circle cx="210" cy="12" r="8" fill="none" stroke="#12301f" strokeWidth="5" />
+      <path d="M210 14v26" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="210" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="5" />
       <g key={grams} className="scale__beam">
-        <path d="M58 46Q210 30 362 46" fill="none" stroke="#12301f" strokeWidth="9" strokeLinecap="round" />
+        <path d="M58 46Q210 30 362 46" fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" />
         <path d="m210 40-7 24h14z" fill="#d0202e" />
         {[84, 336].map((x) => (
           <g key={x} className="scale__pan">
-            <path d={`M${x} 45 ${x - 72} 176M${x} 45l72 131M${x} 45v131`} stroke="#12301f" strokeWidth="1.500" />
+            <path d={`M${x} 45 ${x - 72} 176M${x} 45l72 131M${x} 45v131`} stroke="currentColor" strokeWidth="1.500" />
             {x === 84 ? (
               <g>
                 <clipPath id="heap"><path d={`M${84 - size} 177Q${84 - size * 0.8} ${177 - size * 0.9} 84 ${177 - size}T${84 + size} 177z`} /></clipPath>
@@ -39,7 +39,7 @@ export function Scale({ grams, photo }: { grams: number; photo: string }) {
                   left += w + 3
                   return (
                     <g key={`${r}-${i}`}>
-                      <path d={`M${at} ${base}v${-h * 0.72}l${w * 0.16} ${-h * 0.28}h${w * 0.68}l${w * 0.16} ${h * 0.28}v${h * 0.72}z`} fill="#2d3b45" />
+                      <path d={`M${at} ${base}v${-h * 0.72}l${w * 0.16} ${-h * 0.28}h${w * 0.68}l${w * 0.16} ${h * 0.28}v${h * 0.72}z`} fill="var(--iron)" />
                       {w > 18 && <text x={at + w / 2} y={base - h * 0.28} textAnchor="middle" fill="#fff" fontSize={w * 0.36} fontWeight="700">{label(g)}</text>}
                     </g>
                   )
